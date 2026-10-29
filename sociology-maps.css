@@ -1,0 +1,97 @@
+/* Detailed chapter maps. Scope every rule to avoid chapter-one selectors. */
+.study-map-index { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:38px 0 0; }
+.study-map-index a { display:inline-flex; gap:9px; align-items:center; padding:10px 15px; border:1px solid #d4ddce; border-radius:100px; background:#fbfcf9; color:#47613c; font-size:12px; line-height:1.5; text-decoration:none; }
+.study-map-index a:hover { background:#e8efe2; border-color:#91a784; }
+.study-map-index a:focus-visible,.chapter-map button:focus-visible,.chapter-map summary:focus-visible { outline:2px solid #6e8b62; outline-offset:4px; }
+.chapter-map { --branch-accent:#5e7d60; --branch-tint:#f1f5ed; margin-top:72px; padding:38px; border:1px solid #d5ddcf; border-radius:24px; background:#edf1e8; color:#34462e; scroll-margin-top:0; }
+.chapter-map,.chapter-map * { box-sizing:border-box; min-width:0; }
+.chapter-map .map-ja,.study-map-index .map-ja { display:none; }
+.sociology-log[lang="ja"] .chapter-map .map-ja,.sociology-log[lang="ja"] .study-map-index .map-ja { display:initial; }
+.sociology-log[lang="ja"] .chapter-map .map-zh,.sociology-log[lang="ja"] .study-map-index .map-zh { display:none; }
+.chapter-map__head { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:32px; align-items:end; padding-bottom:26px; border-bottom:1px solid #ccd8c4; }
+.chapter-map__eyebrow { margin:0 0 12px; color:#73856a; font-size:10px; letter-spacing:.14em; }
+.chapter-map h2 { margin:0; font-size:clamp(28px,3.5vw,42px); line-height:1.35; font-weight:530; letter-spacing:-.05em; overflow-wrap:anywhere; }
+.chapter-map__intro { margin:0; color:#62745a; font-size:13px; line-height:1.9; overflow-wrap:anywhere; }
+.chapter-map__tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:20px; }
+.chapter-map__tools button { display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border:1px solid #cad6c2; border-radius:100px; color:#405b35; background:#fafcf8; font:inherit; font-size:11px; line-height:1.5; cursor:pointer; }
+.chapter-map__tools button:hover { border-color:#8a9d7f; background:#fff; }
+.chapter-map__hint { margin:0 0 0 auto; color:#73846a; font-size:11px; line-height:1.8; }
+.chapter-map__center { position:relative; width:min(100%,600px); margin:30px auto 0; padding:27px 30px; border:1px solid #334b2d; border-radius:19px; color:#f5f8ef; background:#31462d; text-align:center; box-shadow:0 20px 35px -28px #1c331acc; }
+.chapter-map__center::after { content:''; position:absolute; left:50%; top:100%; width:1px; height:27px; background:#b6c6ac; }
+.chapter-map__center h3 { margin:0; color:inherit; font-size:clamp(22px,2.5vw,29px); font-weight:530; line-height:1.5; letter-spacing:-.04em; overflow-wrap:anywhere; }
+.chapter-map__center p { margin:12px 0 0; color:#d3dfcb; font-size:12px; line-height:1.9; overflow-wrap:anywhere; }
+.chapter-map__branches { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:24px; margin-top:43px; }
+.chapter-map__branches::before { content:''; position:absolute; top:-17px; left:25%; width:50%; height:1px; background:#b6c6ac; }
+.chapter-map__branch { --branch-accent:#5e7d60; --branch-tint:#f1f5ed; position:relative; border:1px solid #d1dcce; border-radius:16px; background:#fcfdf9; }
+.chapter-map__branch:nth-child(4n+2) { --branch-accent:#6c819c; --branch-tint:#eff3f8; }
+.chapter-map__branch:nth-child(4n+3) { --branch-accent:#a78269; --branch-tint:#f8f3ed; }
+.chapter-map__branch:nth-child(4n+4) { --branch-accent:#9d7a8b; --branch-tint:#f8f0f4; }
+.chapter-map__branch::before { content:''; position:absolute; left:50%; top:-18px; width:1px; height:17px; background:#b6c6ac; pointer-events:none; }
+.chapter-map__branch > summary { display:grid; grid-template-columns:25px minmax(0,1fr) 16px; gap:11px; align-items:start; padding:21px; border-radius:15px; border-top:3px solid var(--branch-accent); background:var(--branch-tint); cursor:pointer; list-style:none; }
+.chapter-map summary::-webkit-details-marker { display:none; }
+.chapter-map__branch > summary::after,.chapter-map__node > summary::after { content:'+'; align-self:start; color:var(--branch-accent); font-size:18px; line-height:1.4; text-align:right; }
+.chapter-map__branch[open] > summary::after,.chapter-map__node[open] > summary::after { content:'−'; }
+.chapter-map__branch[open] > summary { border-radius:15px 15px 0 0; border-bottom:1px solid #dfe6db; }
+.chapter-map__number { display:grid; place-items:center; width:25px; height:25px; margin-top:1px; border:1px solid var(--branch-accent); border-radius:50%; color:var(--branch-accent); font-size:10px; font-weight:650; }
+.chapter-map__branch-title { display:block; color:#2f442b; font-size:20px; line-height:1.5; font-weight:570; letter-spacing:-.035em; overflow-wrap:anywhere; }
+.chapter-map__question { display:block; margin-top:7px; color:#63735b; font-size:12px; line-height:1.8; overflow-wrap:anywhere; }
+.chapter-map__nodes { position:relative; list-style:none; margin:20px 20px 20px 26px; padding:0 0 0 17px; border-left:1px solid #cdd8c5; }
+.chapter-map__nodes > li { position:relative; margin:0 0 12px; padding:0; }
+.chapter-map__nodes > li:last-child { margin-bottom:0; }
+.chapter-map__nodes > li::before { content:''; position:absolute; left:-18px; top:20px; width:18px; height:1px; background:#cdd8c5; }
+.chapter-map__node { overflow:hidden; border:1px solid #e0e6db; border-radius:10px; background:#fff; }
+.chapter-map__node > summary { display:grid; grid-template-columns:minmax(0,1fr) 15px; gap:12px; align-items:start; padding:12px 13px; color:#34472d; font-size:13px; font-weight:620; line-height:1.7; cursor:pointer; list-style:none; overflow-wrap:anywhere; }
+.chapter-map__node[open] > summary { background:#f6f8f2; border-bottom:1px solid #e5ebdf; }
+.chapter-map__points { position:relative; list-style:none; margin:0; padding:6px 14px 10px 27px; }
+.chapter-map__points > li { position:relative; margin:0; padding:8px 0 8px 12px; border-left:1px solid #dce5d6; color:#57674f; font-size:12px; line-height:1.9; overflow-wrap:anywhere; }
+.chapter-map__points > li::before { content:''; position:absolute; left:-3px; top:18px; width:5px; height:5px; border-radius:50%; background:var(--branch-accent); }
+.chapter-map__checks { margin-top:25px; padding:22px; border:1px solid #d3dec9; border-radius:14px; background:#f8faf5; }
+.chapter-map__checks h3 { margin:0 0 15px; color:#3a5032; font-size:15px; font-weight:600; }
+.chapter-map__checks ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 25px; list-style:none; padding:0; margin:0; }
+.chapter-map__checks li { border-top:1px solid #e0e7db; padding-top:12px; }
+.chapter-map__checks strong { display:block; margin-bottom:5px; color:#3c5135; font-size:12px; font-weight:620; line-height:1.8; }
+.chapter-map__checks p { margin:0; color:#64755c; font-size:12px; line-height:1.9; overflow-wrap:anywhere; }
+.chapter-map__footer { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; margin:23px 0 0; padding-top:18px; border-top:1px solid #d4dece; color:#74856c; font-size:11px; line-height:1.8; }
+.chapter-map__footer a { color:#45643a; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:900px) {
+  .chapter-map { padding:28px; }
+  .chapter-map__head { grid-template-columns:1fr; gap:15px; }
+  .chapter-map__branches { grid-template-columns:1fr; gap:20px; }
+  .chapter-map__branches::before { display:none; }
+  .chapter-map__branch:not(:first-child)::before { top:-21px; height:20px; }
+  .chapter-map__branch > summary { padding:20px; }
+}
+@media(max-width:680px) {
+  .chapter-map { margin-top:48px; padding:22px 16px; border-radius:17px; }
+  .chapter-map h2 { font-size:29px; }
+  .chapter-map__intro { font-size:12px; }
+  .chapter-map__hint { width:100%; margin:4px 0 0; }
+  .chapter-map__center { padding:23px 18px; }
+  .chapter-map__center h3 { font-size:23px; }
+  .chapter-map__branch > summary { grid-template-columns:22px minmax(0,1fr) 12px; gap:9px; padding:17px 14px; }
+  .chapter-map__number { width:22px; height:22px; font-size:9px; }
+  .chapter-map__branch-title { font-size:18px; }
+  .chapter-map__nodes { margin:17px 12px 18px 16px; padding-left:11px; }
+  .chapter-map__nodes > li::before { left:-12px; width:12px; }
+  .chapter-map__node > summary { padding:11px; font-size:13px; gap:8px; }
+  .chapter-map__points { padding-left:20px; padding-right:11px; }
+  .chapter-map__checks { padding:19px 16px; }
+  .chapter-map__checks ul { grid-template-columns:1fr; gap:14px; }
+}
+@media print {
+  .chapter-map { break-before:page; box-shadow:none; background:white; }
+  .chapter-map__tools { display:none; }
+  .chapter-map__branches { grid-template-columns:1fr; }
+  .chapter-map__branch { break-inside:avoid; }
+}
+
+.study-maps-heading { margin-top:72px; padding-top:15px; scroll-margin-top:0; }
+.study-maps-heading > p { margin:0 0 14px; color:#78866e; font-size:10px; letter-spacing:.16em; }
+.study-maps-heading h2 { margin:0 0 12px; font-size:clamp(28px,4vw,40px); font-weight:500; letter-spacing:-.045em; line-height:1.4; }
+.study-maps-heading > div { color:#6b7762; font-size:13px; line-height:1.8; }
+.study-maps-heading .map-ja { display:none; }
+.sociology-log[lang="ja"] .study-maps-heading .map-ja { display:initial; }
+.sociology-log[lang="ja"] .study-maps-heading .map-zh { display:none; }
+.sociology-header .study-map-index { margin-top:24px; }
+.study-maps-heading + .sociology-map { margin-top:28px; }
+@media (max-width:680px) { .study-maps-heading { margin-top:48px; } .study-map-index a { min-height:44px; } .chapter-map__tools button { min-height:44px; } }
