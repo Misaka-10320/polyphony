@@ -4,49 +4,71 @@ if (/\/misaka10320\.html$/.test(location.pathname) && /^(#sociology-log|#chapter
   location.replace('sociology-log.html'+(location.hash==='#sociology-log'?'':location.hash));
 }
 
-// Native touch scrolling stays intact; wheel easing follows the system motion preference.
+// Keep touch scrolling native. Layer brief entrances on visible sections and ease wheel input.
 (() => {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const easing='cubic-bezier(.22,.61,.36,1)';
+  const entrance='[data-page-entrance], .home-masthead .hero-copy, .home-masthead .hero-composition, .hero > *, .reading-head > *, .learning-heading';
+  const sections='[data-scroll-reveal], .feature, .research, .author-panel, .wang-feature, .essay-card, .photo-series-head, .photo-card, .editorial-heading, .journal-card, .home-photo-content, .reading-related';
   let lenis=null;
   let observer=null;
+  let entered=false;
+  let hasViewTransition=false;
   const animations=new Set();
+  const restored=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  addEventListener('pagereveal',event=>{hasViewTransition=Boolean(event.viewTransition)});
+
+  function playEntrance(){
+    if(entered || document.body.classList.contains('modal-open'))return;
+    entered=true;
+    if(location.hash || restored || hasViewTransition || scrollY>32)return;
+    document.querySelectorAll(entrance).forEach((element,index)=>{
+      if(element.getBoundingClientRect().top>=innerHeight)return;
+      animate(element,20,{delay:Math.min(index,4)*54,duration:580,fill:'backwards'});
+    });
+  }
   function modalState(){
-    if(!lenis)return;
-    if(document.body.classList.contains('modal-open'))lenis.stop();else lenis.start();
+    if(document.body.classList.contains('modal-open'))lenis?.stop();
+    else {lenis?.start();playEntrance()}
   }
   const modalObserver=new MutationObserver(modalState);
   modalObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
   function setupScroll(){
     if(lenis){lenis.destroy();lenis=null}
     if(!reduced.matches && typeof window.Lenis==='function'){
-      lenis=new window.Lenis({autoRaf:true,lerp:.09,smoothWheel:true,syncTouch:false,anchors:{offset:0},stopInertiaOnNavigate:true,prevent:node=>Boolean(node.closest?.('dialog,.contents,.chart-scroll,.table-scroll,[data-lenis-prevent]'))});
-      modalState();
+      lenis=new window.Lenis({autoRaf:true,lerp:.16,smoothWheel:true,syncTouch:false,anchors:{offset:0},stopInertiaOnNavigate:true,prevent:node=>Boolean(node.closest?.('dialog,.contents,.chart-scroll,.table-scroll,[data-lenis-prevent]'))});
+      if(document.body.classList.contains('modal-open'))lenis.stop();
     }
   }
-  function animate(el,frames,options){
-    if(reduced.matches || typeof el.animate!=='function')return;
-    const a=el.animate(frames,{duration:850,easing:'cubic-bezier(.22,1,.36,1)',...options});
+  function animate(element,distance,options={}){
+    if(reduced.matches || typeof element.animate!=='function' || element.matches(':focus-within'))return;
+    const a=element.animate([
+      {opacity:.28,transform:`translate3d(0,${distance}px,0)`},
+      {opacity:1,transform:'translate3d(0,0,0)'}
+    ],{duration:500,easing,...options});
     animations.add(a);a.finished.then(()=>animations.delete(a),()=>animations.delete(a));
   }
   function reveal(){
     if(observer)observer.disconnect();
     if(reduced.matches || !('IntersectionObserver' in window))return;
     observer=new IntersectionObserver(entries=>{
-      entries.forEach(({target,isIntersecting})=>{
+      entries.forEach(({target,isIntersecting,boundingClientRect})=>{
         if(!isIntersecting)return;
         observer.unobserve(target);
-        animate(target,[{opacity:0,transform:'translate3d(0,32px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}]);
+        if(boundingClientRect.top>=0 && !document.body.classList.contains('modal-open'))animate(target,16);
       });
-    },{threshold:0,rootMargin:'0px 0px -32px 0px'});
-    document.querySelectorAll('.feature,.research,.author-panel,.wang-feature,.essay-card,.photo-series-head,.photo-card,.archive-figure,.film-figure,.data-figure,.prose h2,.report-card,.editorial-heading,.journal-card,.home-photo-content,.closing-note,.reading-related').forEach(el=>{
-      if(el.getBoundingClientRect().top>innerHeight*.9)observer.observe(el);
+    },{rootMargin:'0px 0px -22px'});
+    document.querySelectorAll(sections).forEach(el=>{
+      if(el.getBoundingClientRect().top>=innerHeight)observer.observe(el);
     });
   }
   setupScroll();reveal();
-  const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
-  if(!location.hash && !back && scrollY<100){
-    document.querySelectorAll('.hero > *,.hero-copy > *,.hero-composition,.reading-head > *').forEach((el,i)=>animate(el,[{opacity:0,transform:'translate3d(0,22px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:950,delay:60+i*65,fill:'backwards'}));
-  }
+  requestAnimationFrame(playEntrance);
+  addEventListener('focusin',event=>{
+    animations.forEach(animation=>{
+      if(animation.effect?.target?.contains(event.target))animation.cancel();
+    });
+  });
   reduced.addEventListener('change',()=>{animations.forEach(a=>a.cancel());setupScroll();reveal()});
   addEventListener('pageshow',()=>{lenis?.resize();modalState()});
 })();
@@ -80,6 +102,7 @@ document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=new Date().
 })();
 
 (() => {
+  if(document.body.dataset.intro==='manual' && !document.querySelector('[data-open-intro]'))return;
   const seenKey='polyphony-introduction-v1';
   const dialog=document.createElement('dialog');
   dialog.className='intro-dialog';
@@ -126,7 +149,7 @@ document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=new Date().
   });
   document.querySelectorAll('[data-open-intro]').forEach(button=>button.addEventListener('click',()=>show(button)));
   let seen=false;try{seen=sessionStorage.getItem(seenKey)==='1'}catch{}
-  if(!seen)show();
+  if(!seen && document.body.dataset.intro!=='manual')show();
 })();
 
 (() => {

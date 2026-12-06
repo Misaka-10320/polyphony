@@ -3,76 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f5f1">
+  <meta name="theme-color" content="#f5f5f7">
   <title>复调 POLYPHONY · 让不同的声音，彼此照见。</title>
   <meta name="description" content="Misaka10320 与 花間堂 / florahals 的共同写作空间。文化研究、文学评论、社会观察，以及文字之外的摄影。">
   <link rel="icon" href="assets/mark.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="polish.css?v=5">
-  <link rel="stylesheet" href="learning.css?v=20261009e">
+  <link rel="stylesheet" href="home-editorial.css?v=20261206bbbb">
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=20261206b" defer></script>
+  <link rel="stylesheet" href="editorial.css?v=20261206bb">
+<link rel="stylesheet" href="motion.css?v=20261206b">
 </head>
-<body class="journal-home">
+<body class="editorial-home">
   <a class="skip" href="#main">跳至正文</a>
   <header class="nav"><nav class="nav-inner" aria-label="主导航">
-    <a class="wordmark collective-wordmark" href="index.html" aria-label="复调 POLYPHONY 首页"><img class="brand-mark" src="assets/mark.svg?v=3" width="32" height="32" alt="" aria-hidden="true">复调<span>POLYPHONY</span></a>
-    <div class="nav-links"><a href="learning.html">学习</a><a href="#authors">作者</a><a href="#selected">文章</a><a href="misaka10320.html#photography">摄影</a><button type="button" data-open-intro>关于复调 <span aria-hidden="true">↗</span></button></div>
+    <a class="wordmark collective-wordmark" href="index.html" aria-label="复调 POLYPHONY 首页"><img class="brand-mark" src="assets/mark.svg?v=3" width="32" height="32" alt="">复调<span>POLYPHONY</span></a>
+    <div class="nav-links">
+      <a href="#authors">作者</a>
+      <a href="#selected">文章</a>
+      <a href="learning.html">学习</a>
+      <a href="reading-notes.html">读书笔记</a>
+      <a href="misaka10320.html#photography">摄影</a>
+    </div>
   </nav></header>
   <main id="main">
-    <section class="journal-hero wrap" aria-labelledby="home-title">
+    <section class="home-masthead wrap" aria-labelledby="home-title">
       <div class="hero-copy">
-        <p class="eyebrow journal-kicker"><span class="live-dot" aria-hidden="true"></span> 一个关于思想与观看的空间</p>
         <h1 id="home-title">让不同的声音，<br><span>彼此照见。</span></h1>
-        <p class="hero-description">以文字理解世界，以影像留住目光。<br>在不同的视角之间，保留思考的余地。</p>
-        <a class="pill pill-dark" href="#authors">翻开复调 <span aria-hidden="true">↓</span></a>
-        <div class="hero-signature"><span>BY</span> Misaka10320 <i aria-hidden="true">&</i> 花間堂 <span>FLORAHALS</span></div>
+        <p class="home-intro">以文字理解世界，以影像留住目光。<br>在不同的视角之间，保留思考的余地。</p>
+        <div class="home-masthead-actions"><a href="#selected">浏览文章</a><a href="misaka10320.html#photos-kyoto">京都摄影</a></div>
+        <p class="home-signature">Misaka10320 <span aria-hidden="true">/</span> 花間堂 <small>florahals</small></p>
       </div>
-      <a class="hero-composition" href="misaka10320.html#photography" aria-label="浏览 Misaka10320 的摄影作品">
-        <div class="composition-orbit" aria-hidden="true"></div>
-        <figure class="composition-photo composition-city"><img src="assets/photography/shanghai-2-small.webp" alt="上海 · 入夜的天际线" width="2200" height="1473" fetchpriority="high"><figcaption><span>01 / SHANGHAI</span><span>入夜的天际线</span></figcaption></figure>
-        <figure class="composition-photo composition-sky"><img src="assets/photography/perseids-3-small.webp" alt="英仙座 · 蓝色时刻" width="2200" height="1468" fetchpriority="high"><figcaption><span>02 / PERSEIDS</span><span>蓝色时刻</span></figcaption></figure>
-        <span class="composition-caption">文字之外，还有光。 <span aria-hidden="true">↗</span></span>
+      <a class="hero-composition home-cover-link" href="misaka10320.html#photos-kyoto" aria-label="浏览 Misaka10320 的京都摄影">
+        <figure>
+          <div class="home-cover-frame">
+            <img src="assets/photography/kyoto-5-small.webp" srcset="assets/photography/kyoto-5-small.webp 900w, assets/photography/kyoto-5.webp 2200w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 960px) calc(100vw - 64px), min(1240px, calc(100vw - 112px))" width="900" height="599" alt="从坡上俯瞰京都街区，远处山脉上方浮着白云。" fetchpriority="high">
+          </div>
+          <figcaption><span>京都 · 山间望京都</span><span>Misaka10320 摄影</span></figcaption>
+        </figure>
       </a>
     </section>
-    <div class="journal-colophon wrap"><span>INDEPENDENT VOICES. SHARED CURIOSITY.</span><span>文字 · 研究 · 影像 <i aria-hidden="true">/</i> 持续书写中</span></div>
-    <section id="authors" class="authors-section" aria-labelledby="authors-title"><div class="wrap">
-      <div class="editorial-heading"><div><p class="eyebrow symbol-kicker"><img class="section-symbol" src="assets/symbol-waves.svg" width="26" height="26" alt="" aria-hidden="true">01 / TWO PERSPECTIVES</p><h2 id="authors-title">各自成文，在此相遇<span>。</span></h2></div><p>两种声音，<br>共同的好奇心。</p></div>
-      <div class="author-pair">
-        <a class="author-panel author-zhao" href="misaka10320.html"><div class="author-panel-top"><span class="eyebrow">文化 / 社会 / 影像</span><span class="author-number">01</span></div><h3 class="author-name">Misaka10320</h3><p>从日本动漫中的神道世界观，<br>到当代青年的婚恋选择。<br>在文字之外，也记录城市与星空。</p><div class="author-panel-bottom"><span>进入作者板块</span><span class="card-arrow" aria-hidden="true">↗</span></div></a>
-        <a class="author-panel author-wang" href="florahals.html"><div class="author-panel-top"><span class="eyebrow">文学 / 政治 / 社会反思</span><span class="author-number">02</span></div><h3 class="author-name">花間堂 <span>florahals</span></h3><p>从文学中的时代回声，<br>到身份、尊严与公共生活。<br>以书写回应所处的时代。</p><div class="author-panel-bottom"><span>进入作者板块</span><span class="card-arrow" aria-hidden="true">↗</span></div></a>
-      </div>
-    </div></section>
-    <section id="learning" class="home-learning-section wrap" aria-labelledby="home-learning-title"><div class="editorial-heading"><div><p class="eyebrow">02 / LEARNING</p><h2 id="home-learning-title">让好奇，有处落脚<span>。</span></h2></div><p>概念、记录与复习。<br>一步一步，理解世界。</p></div><a class="home-learning-link" href="learning.html"><div><span class="eyebrow">LEARNING CENTER</span><h3>学习，也可以轻盈一点。</h3><p>社会学学习日志 · 社会学名词解释 · 国际政治名词解释</p><span class="study-link-label">打开学习板块 <span aria-hidden="true">↗</span></span></div><div class="teaser-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></a></section>
-    <section id="selected" class="selected-section wrap" aria-labelledby="selected-title">
-      <div class="editorial-heading"><div><p class="eyebrow symbol-kicker"><img class="section-symbol" src="assets/symbol-book.svg" width="26" height="26" alt="" aria-hidden="true">03 / SELECTED WRITING</p><h2 id="selected-title">值得停留的文字<span>。</span></h2></div><p>从一个问题出发，<br>走近更复杂的世界。</p></div>
-      <div class="writing-grid">
-        <a class="journal-card journal-card-film" href="shinto.html">
-          <div class="journal-card-art"><img src="your-name.jpg" alt="《你的名字。》官方宣传图" width="1200" height="675" loading="lazy" decoding="async"><span class="image-label">CULTURE & CINEMA</span></div>
-          <div class="journal-card-copy"><div class="card-meta"><span>文化研究</span><span>01</span></div><h3>日本动漫中的<br>神道世界观</h3><p>沿着新海诚的影像，重新理解「结」、祈祷与边界。</p><div class="card-byline"><span>Misaka10320</span><span class="card-arrow" aria-hidden="true">↗</span></div></div>
+
+    <section id="authors" class="home-section wrap" aria-labelledby="authors-title">
+      <div class="editorial-heading home-section-heading"><h2 id="authors-title">作者</h2><p>各自成文，在此相遇。</p></div>
+      <div class="home-author-directory">
+        <a class="author-panel home-author" href="misaka10320.html">
+          <h3>Misaka10320</h3>
+          <p>从日本动漫中的神道世界观，到当代青年的婚恋选择。在文字之外，也记录城市与星空。</p>
+          <span class="home-text-link">进入作者板块</span>
         </a>
-        <a class="journal-card journal-card-research" href="marriage.html">
-          <div class="journal-card-art research-art" aria-hidden="true"><span class="research-art-label">A STUDY OF CHOICES</span><div class="research-art-number">147<span>份回答，一种时代的切面。</span></div><div class="research-art-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="journal-card-copy"><div class="card-meta"><span>社会研究</span><span>02</span></div><h3>当代青年，<br>如何看待婚姻？</h3><p>以甘肃省调查数据为例，讨论婚恋观念与个体选择。</p><div class="card-byline"><span>Misaka10320</span><span class="card-arrow" aria-hidden="true">↗</span></div></div>
-        </a>
-        <a class="journal-card journal-card-literature" href="political-literature.html">
-          <div class="journal-card-art"><img src="assets/chile-la-moneda-1973.jpg" alt="1973 年智利拉莫内达宫历史影像" width="960" height="640" loading="lazy" decoding="async"><span class="image-label">LITERATURE & SOCIETY</span></div>
-          <div class="journal-card-copy"><div class="card-meta"><span>文学评论</span><span>03</span></div><h3>外语政治文学中的<br>社会反思研究</h3><p>在文学的叙述中，辨认时代、权力与人的处境。</p><div class="card-byline"><span>花間堂 / florahals</span><span class="card-arrow" aria-hidden="true">↗</span></div></div>
-        </a>
-        <a class="journal-card journal-card-evil" href="duality-of-evil.html">
-          <div class="journal-card-art duality-art" aria-hidden="true"><span class="research-art-label">THE DUALITY OF EVIL</span><div class="duality-circles"><i></i><i></i></div><span class="duality-caption">身份 / 无知</span></div>
-          <div class="journal-card-copy"><div class="card-meta"><span>社会观察</span><span>04</span></div><h3>恶的双重性</h3><p>身份政治的恶魔与无知的怪兽。<br>关于尊严、判断与公共生活。</p><div class="card-byline"><span>花間堂 / florahals</span><span class="card-arrow" aria-hidden="true">↗</span></div></div>
+        <a class="author-panel home-author" href="florahals.html">
+          <h3>花間堂 <small>florahals</small></h3>
+          <p>从文学中的时代回声，到身份、尊严与公共生活。以书写回应所处的时代。</p>
+          <span class="home-text-link">进入作者板块</span>
         </a>
       </div>
-      <p class="section-credit">《你的名字。》官方宣传图 · <a href="https://www.kiminona.com/">来源</a>。智利历史影像：智利国会图书馆，经 PBrieux 修复 · <a href="https://commons.wikimedia.org/wiki/File:Golpe_de_Estado_1973.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/cl/">CC BY 3.0 CL</a>（首页作裁切与灰度显示）。数字 147 为婚姻研究问卷样本量；封面线条为装饰。</p>
     </section>
-    <section class="home-photography" aria-labelledby="home-photo-title">
-      <img src="assets/photography/perseids-2.webp" alt="Misaka10320 摄影：英仙座 · 星河渐明" width="2200" height="1468" loading="lazy" decoding="async">
-      <div class="home-photo-content wrap"><p class="eyebrow symbol-kicker"><img class="section-symbol" src="assets/symbol-aperture.svg" width="26" height="26" alt="" aria-hidden="true">04 / THROUGH THE LENS</p><h2 id="home-photo-title">有些答案，<br>在文字之外。</h2><p>上海、扬州、镇江，和头顶的星空。<br>五个系列，十五次凝望。</p><a class="pill pill-light" href="misaka10320.html#photography">走进影像 <span aria-hidden="true">↗</span></a><span class="photo-signature">PHOTOGRAPHY BY MISAKA10320</span></div>
+
+    <section id="learning" class="home-section wrap" aria-labelledby="home-learning-title">
+      <div class="editorial-heading home-section-heading"><h2 id="home-learning-title">学习</h2><a class="home-text-link" href="learning.html">学习中心</a></div>
+      <div class="home-study-layout">
+        <a class="home-study-feature" href="reading-notes.html">
+          <div>
+            <h3>读书笔记</h3>
+            <p>查阅 Misaka10320 整理的《社会问题的社会学》和《青年与劳动》双语笔记。</p>
+            <span class="home-text-link">查看读书笔记</span>
+          </div>
+          <div class="home-study-emblem" aria-hidden="true"><img src="assets/symbol-book.svg" width="80" height="80" alt=""></div>
+        </a>
+        <ul class="home-study-index">
+          <li><a href="sociology-log.html"><strong>社会学学习日志</strong><span>按日期翻阅</span></a></li>
+          <li><a href="sociology-glossary.html"><strong>社会学名词解释</strong><span>中日双语速查</span></a></li>
+          <li><a href="international-glossary.html"><strong>国际政治名词解释</strong><span>概念与真题</span></a></li>
+        </ul>
+      </div>
     </section>
-    <section class="closing-note wrap"><img src="assets/mark.svg?v=3" width="40" height="40" alt=""><p>不急于给出答案。<br><span>先让问题，被认真看见。</span></p><button class="about-trigger" type="button" data-open-intro>关于复调 <span aria-hidden="true">↗</span></button></section>
+
+    <section id="selected" class="home-section home-writing wrap" aria-labelledby="selected-title">
+      <div class="editorial-heading home-section-heading"><h2 id="selected-title">文章</h2><p>从一个问题出发，走近更复杂的世界。</p></div>
+      <div class="home-writing-layout">
+        <a class="journal-card home-story home-story-lead" href="shinto.html">
+          <div class="home-story-photo"><img src="your-name.jpg" alt="《你的名字。》官方宣传图" width="1900" height="1200" loading="lazy" decoding="async"></div>
+          <div class="home-story-copy">
+            <p class="home-story-meta">文化研究 <span>Misaka10320</span></p>
+            <h3>日本动漫中的神道世界观</h3>
+            <p>沿着新海诚的影像，重新理解「结」、祈祷与边界。</p>
+          </div>
+        </a>
+        <div class="home-story-index">
+          <a class="journal-card home-story home-story-brief" href="marriage.html">
+            <div class="home-story-stat" aria-hidden="true">147<span>份问卷</span></div>
+            <div class="home-story-copy">
+              <p class="home-story-meta">社会研究 <span>Misaka10320</span></p>
+              <h3>当代青年，如何看待婚姻？</h3>
+              <p>以甘肃省调查数据为例，讨论婚恋观念与个体选择。</p>
+            </div>
+          </a>
+          <a class="journal-card home-story home-story-brief" href="political-literature.html">
+            <div class="home-story-photo"><img src="assets/chile-la-moneda-1973.jpg" alt="1973 年智利拉莫内达宫历史影像" width="1024" height="745" loading="lazy" decoding="async"></div>
+            <div class="home-story-copy">
+              <h3>外语政治文学中的社会反思研究</h3>
+              <p class="home-story-meta">文学评论 <span>花間堂 / florahals</span></p>
+              <p>在文学的叙述中，辨认时代、权力与人的处境。</p>
+            </div>
+          </a>
+          <a class="journal-card home-story home-story-brief home-story-text" href="duality-of-evil.html">
+            <div class="home-story-copy">
+              <h3>恶的双重性</h3>
+              <p class="home-story-meta">社会观察 <span>花間堂 / florahals</span></p>
+              <p>身份政治的恶魔与无知的怪兽。关于尊严、判断与公共生活。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      <p class="home-credits"><a href="https://www.kiminona.com/">《你的名字。》官方宣传图</a><br>智利历史影像由智利国会图书馆提供，经 PBrieux 修复，主页使用裁切和灰度版本。<a href="https://commons.wikimedia.org/wiki/File:Golpe_de_Estado_1973.jpg">原图</a>采用 <a href="https://creativecommons.org/licenses/by/3.0/cl/">CC BY 3.0 CL</a> 授权。</p>
+    </section>
+
+    <section class="home-photography home-night" aria-labelledby="home-photo-title">
+      <img src="assets/photography/perseids-2-small.webp" srcset="assets/photography/perseids-2-small.webp 900w, assets/photography/perseids-2.webp 2200w" sizes="100vw" alt="Misaka10320 摄影：英仙座 · 星河渐明" width="2200" height="1468" loading="lazy" decoding="async">
+      <div class="home-photo-content wrap">
+        <p class="home-label">Misaka10320 摄影</p>
+        <h2 id="home-photo-title">有些答案，<br>在文字之外。</h2>
+        <p>京都、上海、扬州、镇江，和头顶的星空。</p>
+        <a class="home-text-link" href="misaka10320.html#photography">查看摄影作品</a>
+      </div>
+    </section>
+
+    <section class="closing-note home-colophon wrap" aria-label="关于复调">
+      <div><img src="assets/mark.svg?v=3" width="34" height="34" alt=""><p>不急于给出答案。<br>先让问题，被认真看见。</p></div>
+      <button class="about-trigger home-text-link" type="button" data-open-intro>关于复调</button>
+    </section>
   </main>
-  <footer class="wrap footer"><span>© <span data-year>2026</span> 复调 · 文章与摄影版权归各自作者所有</span><span class="footer-signoff">保持好奇，保持不同。</span><a href="#main">回到顶部 ↑</a></footer>
+  <footer class="wrap footer"><span>© <span data-year>2026</span> 复调 · 文章与摄影版权归各自作者所有</span><a href="#main">回到顶部</a></footer>
 </body>
 </html>

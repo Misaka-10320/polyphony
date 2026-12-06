@@ -1,0 +1,277 @@
+/* Polyphony visual system: cool surfaces, restrained blue actions and large system typography. */
+:root {
+  --ed-paper: #fff;
+  --ed-ink: #1d1d1f;
+  --ed-accent: #0066cc;
+  --ed-accent-hover: #0056ae;
+  --ed-muted: #606065;
+  --ed-line: #d2d2d7;
+  --ed-tone: #f5f5f7;
+  --ed-soft: #f5f5f7;
+  --ed-blue-tint: #eaf4ff;
+  --ed-nav: rgba(255, 255, 255, .82);
+  --ed-nav-scrolled: rgba(255, 255, 255, .94);
+  --ed-focus: #0071e3;
+  --ed-night: #10141c;
+  --ed-night-muted: #c9ccd2;
+  --ed-on-dark: #9ccbfc;
+  --ed-shadow: 0 8px 36px rgba(29, 29, 31, .09);
+  --ed-ease: cubic-bezier(.22, 1, .36, 1);
+  --ed-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ed-font-ja: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --paper: var(--ed-paper);
+  --wash: var(--ed-tone);
+  --ink: var(--ed-ink);
+  --muted: var(--ed-muted);
+  --blue: var(--ed-accent);
+  --accent: var(--ed-accent);
+  --line: var(--ed-line);
+  font-family: var(--ed-font);
+}
+
+html, body { overflow-x: clip; }
+body { color: var(--ed-ink); background: var(--ed-paper); }
+html[lang="ja"], [lang="ja"] { font-family: var(--ed-font-ja); }
+::selection { color: var(--ed-ink); background: var(--ed-blue-tint); }
+body .nav {
+  background: var(--ed-nav);
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: background-color .24s ease, border-color .24s ease;
+}
+body .nav.is-scrolled { background: var(--ed-nav-scrolled); border-bottom-color: var(--ed-line); box-shadow: none; }
+body .collective-wordmark > span { color: var(--ed-muted); border-color: var(--ed-line); }
+body .nav-links a, body .nav-links button { font-size: .88rem; letter-spacing: 0; }
+body .nav-links a::after { background: var(--ed-accent); }
+body .nav-links button { background: transparent; border-color: var(--ed-line); }
+body .nav-links button:hover { color: var(--ed-accent); border-color: var(--ed-focus); background: var(--ed-blue-tint); }
+body :is(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 4px; }
+body .footer { border-color: var(--ed-line); color: var(--ed-muted); }
+.footer-signoff, .closing-note .about-trigger { color: var(--ed-muted); }
+.about-trigger:hover { color: var(--ed-accent); }
+.not-found-code { color: var(--ed-muted); }
+.not-found .pill { border-color: var(--ed-line); }
+@media (max-width: 560px) {
+  body .nav-links a, body .nav-links button { font-size: .77rem; }
+}
+
+/* Glass-backed welcome and photo viewer share the site's neutral surfaces. */
+.intro-dialog { background: var(--ed-paper); color: var(--ed-ink); box-shadow: var(--ed-shadow); }
+.intro-dialog::backdrop, .glossary-flashcard::backdrop { background: rgba(16, 20, 28, .38); }
+.intro-dialog :is(.eyebrow, .intro-philosophy, .intro-description, .intro-note, .intro-content h2 > span) { color: var(--ed-muted); }
+.intro-description { border-color: var(--ed-line); }
+.intro-description strong { color: var(--ed-ink); }
+.intro-dialog .intro-close { background: var(--ed-tone); color: var(--ed-ink); }
+.intro-dialog .intro-close:hover { background: var(--ed-blue-tint); color: var(--ed-accent); }
+
+.intro-enter, .primary-paper-link, .author-page .hero-bottom .pill, .rn-entry .rn-entry-cta {
+  color: var(--ed-paper);
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+  border-radius: 999px;
+}
+.intro-enter:hover, .primary-paper-link:hover, .author-page .hero-bottom .pill:hover,
+.rn-entry .rn-entry-cta:hover { color: var(--ed-paper); background: var(--ed-accent-hover); border-color: var(--ed-accent-hover); }
+
+/* Author pages give the essays and photographs the largest surfaces. */
+.author-page .hero h1, .author-page .section-heading h2, .author-page .photo-heading h2 {
+  font-family: var(--ed-font);
+  font-weight: 650;
+  color: var(--ed-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.author-page .hero h1 span, .author-page .photo-heading h2 span { color: var(--ed-muted); }
+.author-page :is(.hero-bottom p, .chapter-label, .section-index, .section-heading > span, .about p, .photo-series-head > p, .cover-credit) { color: var(--ed-muted); }
+.author-page .author-masthead { border-color: var(--ed-line); }
+.author-page .author-masthead > .eyebrow { color: var(--ed-muted); letter-spacing: 0; }
+.author-page :is(.section, .about) { background: var(--ed-soft); }
+.author-page :is(.research, .wang-feature) { background: var(--ed-paper); border-color: var(--ed-line); }
+.author-page :is(.research-data, .author-next, .photo-series-head) { border-color: var(--ed-line); }
+.author-page :is(.card-index, .data-small, .data-note, .author-next) { color: var(--ed-muted); }
+.author-page .data-main { color: var(--ed-accent); }
+.author-page .feature .card-index, .author-page .essay-card .card-index { color: var(--ed-night-muted); }
+.author-page .essay-card { background: var(--ed-night); color: var(--ed-paper); }
+.author-page .essay-card :is(.eyebrow, h3 > span, .essay-card-bottom > p) { color: var(--ed-night-muted); }
+.author-page .essay-card .text-link, .author-page .feature .text-link { color: var(--ed-on-dark); }
+.author-page :is(.feature, .research, .wang-feature, .essay-card):hover { box-shadow: var(--ed-shadow); }
+.author-page .photo-index a { border-color: var(--ed-line); color: var(--ed-ink); background: var(--ed-paper); }
+.author-page .photo-index a:is(:hover, [aria-current="true"]) { color: var(--ed-paper); background: var(--ed-accent); border-color: var(--ed-accent); }
+.author-page .photo-card > a { background: var(--ed-tone); }
+.author-page .photo-expand { color: var(--ed-ink); background: var(--ed-nav-scrolled); }
+.author-page .photo-card figcaption { color: var(--ed-muted); }
+.author-page .photo-heading p { color: var(--ed-muted); }
+.author-page :is(#photos-star, #photos-perseids) { background: var(--ed-night); }
+.author-page :is(#photos-star, #photos-perseids) .photo-series-head h3 { color: var(--ed-paper); }
+.author-page :is(#photos-star, #photos-perseids) :is(.photo-series-head > p, .photo-card figcaption) { color: var(--ed-night-muted); }
+.photo-section .photo-series-head h3 { font-weight: 640; }
+
+.author-page .rn-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(24px, 6vw, 90px);
+  padding: clamp(28px, 5.3vw, 72px);
+  margin-block: 40px 76px;
+  border-radius: 28px;
+  color: var(--ed-ink);
+  background: var(--ed-tone);
+  align-items: center;
+}
+.rn-entry h2 { margin: 0 0 14px; font: 650 clamp(32px, 5vw, 58px)/1.18 var(--ed-font); letter-spacing: -.035em; }
+.rn-entry p { margin: 0; color: var(--ed-muted); font-size: 1rem; line-height: 1.8; }
+.rn-entry ul { margin: 0; padding: 0; list-style: none; }
+.rn-entry li a { display: block; padding: 14px 0; color: var(--ed-accent); border-bottom: 1px solid var(--ed-line); }
+.rn-entry a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.rn-entry .rn-entry-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 8px 18px; }
+@media (max-width: 700px) { .author-page .rn-entry { grid-template-columns: minmax(0, 1fr); margin-block: 28px 48px; } }
+
+/* Article type and the rhythm of long reading. */
+.reading-page {
+  --reading-ink: var(--ed-ink);
+  --reading-muted: var(--ed-muted);
+  --reading-accent: var(--ed-accent);
+  --reading-rule: var(--ed-line);
+  --reading-surface: var(--ed-paper);
+  --reading-tint: var(--ed-tone);
+}
+.reading-page .reading-head h1 { font-family: var(--ed-font); font-weight: 650; color: var(--ed-ink); overflow-wrap: break-word; }
+.article-shell .prose { color: var(--ed-ink); }
+.article-shell .prose :where(h2, h3) { color: var(--ed-ink); }
+.article-shell .contents a, .article-meta { color: var(--ed-muted); }
+.article-shell .contents a:hover { color: var(--ed-accent); text-decoration: underline; text-underline-offset: 4px; }
+.reading-page :is(.article-end, .contents, .page-mark, .reading-related, .report-card, .report-note, .essay-lead, .prose .source-note) { border-color: var(--ed-line); }
+.reading-page :is(.reading-breadcrumb, .subtitle, .page-mark, .film-figure figcaption, .archive-figure figcaption, .essay-lead, .prose .source-note) { color: var(--ed-muted); }
+.reading-page :is(.report-note, .prose .source-note, .reading-related-link:hover) { background: var(--ed-tone); }
+.reading-page :is(.contents a[aria-current="location"], .prose a, .report-note strong, .report-source, .reading-related-arrow) { color: var(--ed-accent); text-decoration-color: currentColor; }
+.reading-page .prose :is(.bibliography, .news-image-kind, .report-card p), .reading-page :is(.chart-scroll-hint, .report-note p) { color: var(--ed-muted); }
+.reading-page .chart-data summary { color: var(--ed-accent); }
+.reading-page :is(.film-figure, .archive-figure) img { background: var(--ed-tone); }
+.reading-page .primary-paper-link { color: var(--ed-paper); }
+.progress { background: var(--ed-focus); }
+
+/* The study hub retains its bubble animation and makes the book collection a clear first choice. */
+.learning-page { background: var(--ed-paper); color: var(--ed-ink); }
+.learning-page .learning-main { padding-top: clamp(40px, 6vw, 80px); }
+.learning-page .learning-heading { text-align: left; }
+.learning-page .learning-topline { margin-bottom: 18px; }
+.learning-page .learning-topline .eyebrow { color: var(--ed-muted); font-size: .92rem; letter-spacing: 0; }
+.learning-page .learning-heading h1 { font-family: var(--ed-font); color: var(--ed-ink); font-weight: 650; }
+.learning-page .learning-heading h1 span { color: var(--ed-accent); }
+.learning-page .learning-heading > p { color: var(--ed-muted); }
+.study-reading-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  margin-block: 30px 34px;
+  padding: clamp(23px, 4vw, 40px);
+  background: var(--ed-tone);
+  color: var(--ed-ink);
+  border-radius: 22px;
+}
+.study-reading-entry:hover { background: var(--ed-blue-tint); }
+.study-reading-entry h2 { margin: 0 0 8px; font: 650 clamp(25px, 4vw, 42px)/1.25 var(--ed-font); }
+.study-reading-entry p { margin: 0; color: var(--ed-muted); font-size: .94rem; line-height: 1.7; }
+.study-reading-entry > span { color: var(--ed-accent); font-size: 1.4rem; }
+[lang="ja"] .learning-heading h1, [lang="ja"] .study-reading-entry h2 { font-family: var(--ed-font-ja); }
+.learning-page .study-bubble { color: var(--ed-ink); --bubble-shadow: rgba(26, 84, 144, .23); }
+.learning-page .bubble-journal { background: radial-gradient(circle at 32% 22%, #fcfdff, #dfe4ef 66%, #c8cedb); }
+.learning-page .bubble-sociology { background: radial-gradient(circle at 34% 23%, #f6faff, #d9e8fa 64%, #b4cee9); }
+.learning-page .bubble-international { background: radial-gradient(circle at 33% 23%, #eef8ff, #c0defb 63%, #8dbbea); }
+.learning-page .orb-green { background: radial-gradient(circle at 30% 22%, #fbfcff, #d4dce8); }
+.learning-page .orb-violet { background: radial-gradient(circle at 30% 22%, #f0f7ff, #c9ddf4); }
+.learning-page .study-bubble h2 { font-weight: 600; }
+.learning-page .bubble-enter { color: var(--ed-accent); font-weight: 600; }
+.learning-page .learning-colophon { border-color: var(--ed-line); color: var(--ed-muted); }
+.learning-page .learning-colophon button, .study-breadcrumb a { color: var(--ed-accent); }
+
+/* Long-form journal and reference pages retain their reading structure. */
+.sociology-log, .glossary-page { color: var(--ed-ink); background: var(--ed-paper); }
+.sociology-header :is(h1,h2), .glossary-hero h1 { font-weight: 650; }
+.sociology-header :is(h1,h2) span, .glossary-hero .glossary-title-note { color: var(--ed-muted); }
+:is(.sociology-language, .glossary-language) { border-color: var(--ed-line); background: var(--ed-tone); }
+:is(.sociology-language, .glossary-language) button { color: var(--ed-muted); }
+:is(.sociology-language, .glossary-language) button[aria-pressed="true"] { background: var(--ed-paper); color: var(--ed-ink); box-shadow: 0 1px 5px rgba(29, 29, 31, .12); }
+.sociology-log :is(.sociology-header, .sociology-notes section, .sociology-tags span, .sociology-map-heading, .sociology-map-rail,
+  .sociology-map-panel, .sociology-map-takeaway, .map-panel-head, .map-nodes li, .map-sequence li,
+  .chapter-map__head, .chapter-map__footer, .chapter-map__nodes, .chapter-map__points > li, .chapter-map__checks li) { border-color: var(--ed-line); }
+.sociology-log :is(.sociology-kicker, .sociology-header-grid p, .sociology-count, .sociology-date span, .sociology-card-kicker,
+  .sociology-question, .sociology-notes p, .sociology-paragraph, .sociology-reflection, .sociology-tags span, .sociology-matrix span,
+  .sociology-map-kicker, .sociology-map-heading > p, .sociology-map-rail, .sociology-map-takeaway, .map-panel-head p,
+  .map-nodes li, .map-sequence li, .map-four-grid small, .sociology-source, .study-maps-heading p, .study-maps-heading > div,
+  .chapter-map__eyebrow, .chapter-map__intro, .chapter-map__hint, .chapter-map__question, .chapter-map__points > li,
+  .chapter-map__checks p, .chapter-map__footer) { color: var(--ed-muted); }
+.sociology-log .section-index { color: var(--ed-muted); }
+.sociology-log :is(.sociology-date time, .sociology-card h2, .sociology-notes h3, .sociology-notes strong, .sociology-paragraph strong,
+  .sociology-matrix strong, .sociology-map-heading h2, .sociology-map-takeaway b, .map-panel-head h3, .map-nodes b,
+  .map-sequence b, .map-four-grid strong, .study-maps-heading h2, .chapter-map__branch-title, .chapter-map__node > summary,
+  .chapter-map__checks h3, .chapter-map__checks strong) { color: var(--ed-ink); }
+.sociology-log :is(.sociology-map-shortcut, .sociology-source a, .chapter-map__footer a) { color: var(--ed-accent); border-color: currentColor; text-decoration-color: currentColor; }
+.sociology-log .sociology-question { border-color: var(--ed-focus); }
+.sociology-log :is(.sociology-timeline, .sociology-map-tiers, .chapter-map__branches, .chapter-map__branch, .chapter-map__nodes > li)::before,
+.sociology-log :is(.sociology-map-center, .chapter-map__center)::after { background: var(--ed-line); }
+.sociology-log .sociology-entry::before { background: var(--ed-accent); border-color: var(--ed-paper); box-shadow: 0 0 0 1px var(--ed-line); }
+.sociology-log .sociology-entry:first-child::before { box-shadow: 0 0 0 5px var(--ed-blue-tint); }
+.sociology-log :is(.sociology-card, .sociology-entry:first-child .sociology-card, .sociology-map-panel, .sociology-map-takeaway,
+  .chapter-map__branch, .chapter-map__checks) { background: var(--ed-paper); border-color: var(--ed-line); box-shadow: none; }
+.sociology-log :is(.sociology-map, .sociology-reflection, .sociology-matrix div, .sociology-map-rail, .map-four-grid > div, .chapter-map) {
+  background: var(--ed-tone);
+  border-color: var(--ed-line);
+  color: var(--ed-ink);
+}
+.sociology-log :is(.sociology-map-center, .chapter-map__center, .sociology-synthesis) {
+  color: var(--ed-paper);
+  background: var(--ed-night);
+  border-color: var(--ed-night);
+  box-shadow: none;
+}
+.sociology-log :is(.sociology-map-center p, .sociology-map-center span, .chapter-map__center p,
+  .sociology-synthesis-kicker, .sociology-synthesis li span, .sociology-synthesis li p) { color: var(--ed-night-muted); }
+.sociology-log :is(.sociology-map-panel, .chapter-map__branch) {
+  --map-accent: var(--ed-accent);
+  --map-tint: var(--ed-tone);
+  --branch-accent: var(--ed-accent);
+  --branch-tint: var(--ed-paper);
+}
+.sociology-log .chapter-map__branch > summary { border-top-width: 1px; }
+.sociology-log :is(.chapter-map__branch[open] > summary, .chapter-map__node[open] > summary) { background: var(--ed-tone); border-bottom-color: var(--ed-line); }
+.sociology-log .chapter-map__node { border-color: var(--ed-line); }
+.sociology-log :is(.study-map-index a, .chapter-map__tools button) { background: var(--ed-paper); border-color: var(--ed-line); color: var(--ed-accent); }
+.sociology-log :is(.study-map-index a, .chapter-map__tools button):hover { background: var(--ed-blue-tint); border-color: var(--ed-focus); }
+.sociology-log :is(.study-map-index a, .chapter-map button, .chapter-map summary, .sociology-language button):focus-visible { outline-color: var(--ed-focus); }
+.sociology-glossary-entry, .sociology-glossary-entry:hover { background: var(--ed-tone); border-color: var(--ed-line); }
+.sociology-glossary-entry :is(.resource-kicker, .resource-copy, .resource-meta, .resource-title > span) { color: var(--ed-muted); }
+.sociology-glossary-entry .resource-title { color: var(--ed-ink); }
+
+.glossary-page :is(.glossary-hero, .glossary-school-notes, .glossary-source-notes, .glossary-controls, .glossary-school-card,
+  .glossary-search, .glossary-filter-row select, .glossary-exam-filters select, .term-card, .term-actions, .term-definition,
+  .term-actions button, .term-actions > a, .glossary-load-more, .glossary-empty, .glossary-flashcard, .flashcard-close,
+  .flashcard-reveal, .flashcard-actions button, #recall-mode) { border-color: var(--ed-line); }
+.glossary-page :is(.glossary-school-card, .glossary-search, .glossary-filter-row select, .term-card, .glossary-load-more, .glossary-flashcard) { background: var(--ed-paper); }
+.glossary-page .glossary-controls { background: var(--ed-nav-scrolled); }
+.glossary-page :is(.glossary-topline .eyebrow, .glossary-description, .glossary-stats small, .glossary-school-card p,
+  .glossary-scope, .glossary-filter-row label, .glossary-result-line, .term-category, .term-secondary, .term-preview,
+  .term-content dt, .term-content dd, .glossary-empty, .glossary-local-note, .glossary-source-notes > p,
+  .glossary-source-notes ul, .glossary-flashcard > .eyebrow) { color: var(--ed-muted); }
+.glossary-page :is(.glossary-stats b, .glossary-search input, .glossary-filter-row select,
+  .term-card h3, .term-definition, .glossary-flashcard, .flashcard-close) { color: var(--ed-ink); }
+.glossary-page :is(.glossary-start, .glossary-school-card a, .glossary-school-notes > summary, .glossary-source-notes > summary,
+  .glossary-search > span, .glossary-search button, .term-card-toggle, .term-related a, .term-source-links a,
+  .term-actions button, .term-actions > a, .glossary-load-more, .glossary-back, .flashcard-actions button, #recall-mode) { color: var(--ed-accent); }
+.glossary-page :is(.term-card[open], .glossary-search:focus-within) { border-color: var(--ed-focus); box-shadow: none; }
+.glossary-page :is(.term-distinction, .flashcard-close) { background: var(--ed-tone); }
+.glossary-page :is(.term-flag:not(.exam-flag), .flashcard-reveal) { color: var(--ed-accent); background: var(--ed-blue-tint); }
+.glossary-page :is(.glossary-random, #recall-mode[aria-pressed="true"], .term-actions button[aria-pressed="true"], .flashcard-actions button[aria-pressed="true"]) {
+  color: var(--ed-paper);
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+}
+.glossary-page .glossary-writing { border-radius: 22px; background: var(--ed-night); color: var(--ed-paper); }
+.glossary-page .glossary-writing :is(.eyebrow, p:last-child, ol) { color: var(--ed-night-muted); }
+.glossary-page .glossary-flashcard { box-shadow: var(--ed-shadow); }
+.glossary-page :is(a, button, summary, select):focus-visible { outline-color: var(--ed-focus); }
+
+@media (prefers-reduced-motion: reduce) {
+  body .nav, body .nav-links a::after { transition: none; }
+}

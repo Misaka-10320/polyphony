@@ -1,0 +1,39 @@
+/* A full-width opening frame followed by a quiet grid of photographs. */
+.author-page .kyoto-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 3vw, 36px);
+}
+.author-page .kyoto-gallery .photo-card { margin: 0; min-width: 0; }
+.author-page .kyoto-gallery .photo-card > a {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #f5f5f7;
+  border-radius: clamp(14px, 2vw, 24px);
+  overflow: hidden;
+}
+.author-page .kyoto-gallery .photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.author-page .kyoto-gallery figcaption { margin-top: 10px; }
+
+@media (min-width: 801px) {
+  .author-page .kyoto-gallery .photo-card:first-child,
+  .author-page .kyoto-gallery .photo-card:last-child { grid-column: 1 / -1; }
+  .author-page .kyoto-gallery .photo-card:first-child > a,
+  .author-page .kyoto-gallery .photo-card:last-child > a { aspect-ratio: 2.1; }
+  .author-page .kyoto-gallery .photo-card:first-child img,
+  .author-page .kyoto-gallery .photo-card:last-child img { object-fit: cover; }
+}
+@media (min-width: 521px) {
+  .author-page .kyoto-gallery .photo-card:nth-child(2) > a,
+  .author-page .kyoto-gallery .photo-card:nth-child(3) > a { aspect-ratio: 3 / 4; }
+}
+@media (max-width: 520px) {
+  .author-page .kyoto-gallery { grid-template-columns: minmax(0, 1fr); }
+  .author-page .kyoto-gallery .photo-card > a { aspect-ratio: auto; }
+  .author-page .kyoto-gallery .photo-card img { height: auto; }
+}
