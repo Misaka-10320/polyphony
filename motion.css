@@ -1,33 +1,185 @@
-/* Shared motion tuned for short, interruptible transitions. */
-:root { --motion-out: cubic-bezier(.22,.61,.36,1); }
-.home-masthead-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; margin-top: 20px; }
-.home-masthead-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; color: var(--ed-accent); border: 1px solid currentColor; border-radius: 999px; }
-.home-masthead-actions a:first-child { background: var(--ed-accent); color: var(--ed-paper); border-color: var(--ed-accent); }
-.home-masthead-actions a:first-child:hover { background: var(--ed-accent-hover); border-color: var(--ed-accent-hover); }
-.home-masthead-actions a:last-child:hover { background: var(--ed-blue-tint); }
+/* ==========================================================================
+   Polyphony · Apple Liquid Glass Motion & Caustic Sheen Engine
+   Elastic spring physics, dynamic pointer-tracked liquid caustics, and
+   accessible progressive scroll choreography.
+   ========================================================================== */
 
+:root {
+  --motion-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --motion-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+/* Pointer-Reactive Liquid Glass Caustic Specular Highlight (Desktop fine pointer) */
+@media (hover: hover) and (pointer: fine) {
+  .ap-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ap-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background:
+      radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.72),
+        rgba(176, 222, 255, 0.18) 38%,
+        transparent 68%
+      );
+    transition: opacity 0.4s var(--motion-apple);
+  }
+
+  .ap-spotlight.ap-spotlight-dark::before {
+    background:
+      radial-gradient(
+        460px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.22),
+        rgba(104, 186, 255, 0.12) 38%,
+        transparent 68%
+      );
+  }
+
+  .ap-spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Elastic Scroll-Reveal States (Progressive: active only when JS adds .ap-motion) */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) { animation: polyphony-fade-out .14s ease-in both; }
-  ::view-transition-new(root) { animation: polyphony-fade-in .28s var(--motion-out) both; }
-  .intro-dialog[open] { animation: polyphony-dialog-in .48s var(--motion-out) both; }
-  .intro-dialog[open]::backdrop { animation: polyphony-fade-in .38s ease-out both; }
-  .intro-dialog[open].is-closing { animation: polyphony-dialog-out .24s ease-in both; }
-  .intro-dialog[open].is-closing::backdrop { animation: polyphony-fade-out .24s ease-in both; }
-  .photo-lightbox[open] { animation: polyphony-fade-in .32s var(--motion-out) both; }
-  .photo-lightbox[open].is-closing { animation: polyphony-fade-out .22s ease-in both; }
+  html.ap-motion [data-ap-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.975);
+    will-change: opacity, transform;
+  }
+
+  html.ap-motion [data-ap-reveal="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      opacity 0.78s var(--motion-out) var(--ap-delay, 0ms),
+      transform 0.94s var(--motion-out) var(--ap-delay, 0ms);
+    will-change: auto;
+  }
+
+  /* Cross-document View Transitions */
+  ::view-transition-old(root) {
+    animation: ap-view-out 0.18s ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: ap-view-in 0.4s var(--motion-out) both;
+  }
+
+  /* Liquid Glass Sheet Elastic Emergence & Dissolve */
+  .intro-dialog[open] {
+    animation: lg-sheet-in 0.62s var(--motion-spring) both;
+  }
+
+  .intro-dialog[open]::backdrop {
+    animation: ap-fade-in 0.42s var(--motion-apple) both;
+  }
+
+  .intro-dialog[open].is-closing {
+    animation: lg-sheet-out 0.24s ease-in both;
+  }
+
+  .intro-dialog[open].is-closing::backdrop {
+    animation: ap-fade-out 0.24s ease-in both;
+  }
+
+  /* Cinema Lightbox Elastic Emergence */
+  .photo-lightbox[open] {
+    animation: lg-lightbox-in 0.44s var(--motion-out) both;
+  }
+
+  .photo-lightbox[open].is-closing {
+    animation: ap-fade-out 0.22s ease-in both;
+  }
 }
 
-@keyframes polyphony-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes polyphony-fade-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes polyphony-dialog-in {
-  from { opacity: 0; transform: translateY(16px) scale(.97); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes polyphony-dialog-out {
-  to { opacity: 0; transform: translateY(8px) scale(.985); }
+@keyframes ap-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
+@keyframes ap-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ap-view-out {
+  to { opacity: 0; }
+}
+
+@keyframes ap-view-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lg-sheet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.92);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes lg-sheet-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+    filter: blur(4px);
+  }
+}
+
+@keyframes lg-lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .intro-dialog[open],
+  .intro-dialog[open]::backdrop,
+  .intro-dialog[open].is-closing,
+  .intro-dialog[open].is-closing::backdrop,
+  .photo-lightbox[open],
+  .photo-lightbox[open].is-closing {
+    animation: none !important;
+  }
+
+  html.ap-motion [data-ap-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  body .nav-inner,
+  .lg-nav-lens,
+  .ap-spotlight::before {
+    transition: none !important;
+  }
 }
