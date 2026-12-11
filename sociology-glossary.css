@@ -34,6 +34,39 @@ summary::-webkit-details-marker { display: none; }
 .glossary-browser { margin-top: 47px; scroll-margin-top: calc(var(--polyphony-nav-height,78px) + 12px); }
 .glossary-start { display: inline-block; margin-top: 18px; padding-bottom: 4px; border-bottom: 1px solid #b3c3a7; color: #577449; font-size: 11px; }
 .glossary-controls { position: sticky; z-index: 5; top: var(--polyphony-nav-height,78px); margin: 0 -5px; padding: 15px 5px; background: #f6f5f1f5; backdrop-filter: blur(18px); border-bottom: 1px solid #dde3d5; }
+.glossary-page .glossary-controls-disclosure:not([open]) {
+  width: fit-content;
+  margin-left: auto;
+  padding: 0;
+  border-radius: 999px;
+}
+.glossary-controls-toggle {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 16px;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  color: var(--ap-blue-text, #0066cc);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.glossary-controls-toggle::-webkit-details-marker { display: none; }
+.glossary-controls-toggle::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.glossary-controls-disclosure[open] > .glossary-controls-toggle { margin-bottom: 8px; }
+.glossary-controls-disclosure[open] > .glossary-controls-toggle::after { transform: translateY(2px) rotate(225deg); }
+.glossary-controls-disclosure[open] .glossary-controls-show,
+.glossary-controls-disclosure:not([open]) .glossary-controls-hide { display: none; }
 .glossary-search-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 13px; }
 .glossary-search { display: flex; align-items: center; gap: 13px; padding: 0 17px; border: 1px solid #d3ddcc; border-radius: 12px; background: #fcfdf9; }
 .glossary-search > span { font-size: 25px; color: #748a69; }
@@ -60,6 +93,7 @@ summary::-webkit-details-marker { display: none; }
 .term-sociology-exams { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 0; color: #806239; font-size: 11px; line-height: 1.7; }
 .term-sociology-exams span { padding: 3px 8px; border: 1px solid #e8dcc6; border-radius: 6px; background: #faf5eb; }
 .glossary-page:not([data-glossary="international"]) .term-card { scroll-margin-top: calc(var(--polyphony-nav-height,78px) + 230px); }
+.glossary-browser:has(> .glossary-controls-disclosure:not([open])) .term-card { scroll-margin-top: 48px; }
 .term-card h3 { display: inline; margin: 0; color: #2a3a27; font-size: 22px; font-weight: 570; line-height: 1.45; letter-spacing: -.035em; }
 .term-card-toggle { float: right; color: #7f9672; font-size: 19px; }
 .term-secondary { margin-top: 6px; color: #627258; font-size: 12px; line-height: 1.65; }

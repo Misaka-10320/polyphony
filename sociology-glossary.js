@@ -18,6 +18,7 @@
   };
   const ui = {
     zh: {
+      showFilters:'搜索与筛选',hideFilters:'收起搜索与筛选',
       skip:'跳至正文',learning:'学习',journal:'学习日志',map:'思维导图',home:'首页 ↗',title:'社会学名词解释',subtitle:'把概念，连成理解。',begin:'开始查词 ↓',
       description:'面向修士入试与日常学习的中日双语词库。<br>从一句定义出发，接上学者、例子与概念的边界。',terms:'个词条',categories:'个领域',mastered:'已掌握',
       answerKicker:'不止记住名字 / 写出解释',answerTitle:'让答案有一条完整的线。',answer1:'定义：它解释什么现象？',answer2:'学者：谁在什么论述中使用它？',answer3:'机制与例子：它怎样运作？',answer4:'区别：它不等同于哪个邻近概念？',
@@ -27,6 +28,7 @@
       flashcardKicker:'RECALL / 先试着解释',reveal:'查看解释',hide:'收起解释',markMastered:'标记已掌握',unmarkMastered:'已掌握 ✓ / 撤销',next:'下一词 →',allCategories:'全部领域',all:'全部词条',saved:'已收藏',unmastered:'待复习',exam:'公开题例',save:'收藏 ☆',unsave:'已收藏 ★',mark:'标记掌握',unmark:'已掌握 ✓',permalink:'词条链接 ↗',scholar:'相关学者 / 理论脉络',example:'例子',distinction:'易混点 / 边界',related:'关联概念',source:'参考资料',searchPlaceholder:'搜索概念、学者、学校或年度',searchLabel:'搜索词条',languageLabel:'词库语言切换',navLabel:'主导航',closeLabel:'关闭抽词卡片',empty:'没有找到匹配词条。试试另一种语言、学者名，或调整筛选范围。',loading:'正在载入词库…',error:'词库暂未载入，请刷新页面重试。',count:(a,b)=>`找到 ${a} 个词条 · 已显示 ${b} 个`,sourceLink:'官方资料 ↗'
     },
     ja: {
+      showFilters:'検索・絞り込み',hideFilters:'検索・絞り込みを閉じる',
       skip:'本文へ',learning:'学習',journal:'学習記録',map:'マインドマップ',home:'ホーム ↗',title:'社会学用語解説',subtitle:'概念を、理解につなぐ。',begin:'用語を探す ↓',
       description:'大学院入試と日々の学習のための中日二言語の用語集。<br>定義に研究者、具体例、概念の境界を結びつける。',terms:'用語',categories:'領域',mastered:'習得済み',
       answerKicker:'名前を覚える、その先へ',answerTitle:'説明に、一本の筋を通す。',answer1:'定義：どのような現象を説明するか。',answer2:'研究者：誰が、どの議論で用いたか。',answer3:'仕組みと例：どう働くか。',answer4:'区別：近い概念と何が違うか。',

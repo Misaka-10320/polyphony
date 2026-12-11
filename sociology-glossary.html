@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="polish.css?v=5">
-  <link rel="stylesheet" href="sociology-glossary.css?v=20261017nara">
+  <link rel="stylesheet" href="sociology-glossary.css?v=20261211">
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="script.js?v=20261207lg3" defer></script>
-  <script src="sociology-glossary.js?v=20261017nara" defer></script>
+  <script src="sociology-glossary.js?v=20261211" defer></script>
   <link rel="stylesheet" href="editorial.css?v=20261207gc">
 <link rel="stylesheet" href="motion.css?v=20261207lg2">
 </head>
@@ -33,11 +33,15 @@
     <details class="glossary-school-notes"><summary><span data-ui="schoolTitle">目标校与公开资料</span><span aria-hidden="true">＋</span></summary><div class="glossary-school-grid" id="school-notes"></div><p class="glossary-scope" data-ui="scope">覆盖通用基础与地域、文化、福祉等方向；不把某次出现的术语当成固定考纲。标有「公开题例」的词条附具体题目链接；年度依试卷的招生年度标记。</p></details>
     <section id="glossary-browser" class="glossary-browser" aria-labelledby="browser-title">
       <h2 id="browser-title" class="sr-only" data-ui="browserTitle">查词与复习</h2>
-      <div class="glossary-controls">
+      <details class="glossary-controls glossary-controls-disclosure">
+        <summary class="glossary-controls-toggle">
+          <span class="glossary-controls-show" data-ui="showFilters">搜索与筛选</span>
+          <span class="glossary-controls-hide" data-ui="hideFilters">收起搜索与筛选</span>
+        </summary>
         <div class="glossary-search-row"><div class="glossary-search"><span aria-hidden="true">⌕</span><input type="search" id="term-search" autocomplete="off" placeholder="搜索概念、学者、学校或年度" aria-label="搜索词条"><button type="button" id="clear-search" hidden data-ui="clear">清空</button></div><button type="button" id="random-term" class="glossary-random" disabled data-ui="random">抽一词 ↗</button></div>
         <div class="glossary-filter-row"><div class="glossary-category-filter"><label for="category-filter" data-ui="categoryLabel">领域</label><select id="category-filter"><option value="all">全部领域</option></select></div><div class="glossary-status-filter"><label for="status-filter" data-ui="statusLabel">范围</label><select id="status-filter"><option value="all">全部词条</option><option value="saved">已收藏</option><option value="unmastered">待复习</option><option value="mastered">已掌握</option><option value="exam">公开题例</option></select></div><button type="button" id="recall-mode" aria-pressed="false" data-ui="recall">背诵模式</button></div>
         <div class="glossary-filter-row glossary-exam-filters"><div><label for="school-filter" data-ui="schoolLabel">出题学校</label><select id="school-filter"><option value="all">全部学校</option></select></div><div><label for="year-filter" data-ui="yearLabel">招生年度</label><select id="year-filter"><option value="all">全部年度</option></select></div></div>
-      </div>
+      </details>
       <div class="glossary-result-line"><p id="result-count" role="status" aria-live="polite">正在载入词库…</p><p id="mode-description" data-ui="readNote">展开词条，查看完整解释。</p></div>
       <div id="glossary-results" class="glossary-results"></div>
       <p id="empty-state" class="glossary-empty" hidden></p>
